@@ -1,19 +1,12 @@
-# A Year in Bloom — deployment
+# A Year in Bloom — D1-only deployment
+Upload the files in this ZIP directly to the root of KirkJL/flowers, replacing existing files. GitHub Pages: main, /(root), HTTPS. No R2 binding or subscription is required.
 
-Private flower journal for Hannah. GitHub Pages serves public static files; the Worker authorises every private request. QR is a permanent direct URL, not a subscription. Keep hosting active through at least 23 February 2028. No automatic deletion.
+1. Create D1 database `flowers-auth` in Cloudflare. Copy its ID into `wrangler.toml` in place of REPLACE_DATABASE_ID.
+2. In the D1 console execute the contents of schema.sql on a fresh database. If you already created the old sessions table, execute `DROP TABLE sessions;` first (revokes all sessions), then apply schema.sql.
+3. Set FROM_EMAIL in wrangler.toml to a sender on your verified Resend domain. Obtain a Resend API key. The Resend test sender only works for the account's permitted test recipient; verify a domain before Christmas.
+4. In Workers Builds use name flowers-api, root directory /, build command npm install, deploy command npx wrangler deploy. Disable preview builds. Alternatively run npm install, npx wrangler login, npm test, npx wrangler deploy locally.
+5. In Worker Settings > Variables and Secrets add encrypted secrets HANNAH_EMAIL (your temporary test email), RESEND_API_KEY and OTP_SECRET (generate a random 32-byte or longer secret, e.g. `openssl rand -hex 32`). Deploy changes. Do not put these in GitHub or build logs.
+6. Set API in config.js to the deployed HTTPS Worker URL, without trailing slash. Commit to GitHub. Verify sign-in, logout, private access and photo uploads after 23 December. QR code is unchanged.
+7. On Christmas change HANNAH_EMAIL to Hannah's email in Worker secrets and deploy. In D1 console run `DELETE FROM sessions; DELETE FROM otp;` to clear old sessions and pending codes. Existing sessions are also bound to the authorised email and cease to work when it changes. Test delivery to Hannah. Remove any test photos if desired using `DELETE FROM photos;` (irreversible; do not run after Hannah uploads).
 
-## Setup
-1. Create or use KirkJL/flowers. Upload this repository's contents. In Settings > Pages choose Deploy from a branch, main, /docs. Enable HTTPS. Never commit secrets.
-2. Install Node.js and run `cd worker`, `npm install`, `npx wrangler login`.
-3. Run `npx wrangler r2 bucket create hannah-flowers-private` and `npx wrangler d1 create flowers-auth`. Copy the returned database ID into wrangler.toml. Keep R2 public access disabled.
-4. Run `npx wrangler d1 execute flowers-auth --remote --file=schema.sql`.
-5. Create a Resend account, verify a sending domain you control, and set FROM_EMAIL in wrangler.toml to a verified sender. Resend requires DNS setup; its test sender is not suitable for sending to Hannah unless she is the permitted test recipient.
-6. Run `npx wrangler secret put HANNAH_EMAIL` and enter her email; `npx wrangler secret put RESEND_API_KEY` and enter the API key; `npx wrangler secret put OTP_SECRET` and enter a randomly generated secret of at least 32 bytes (e.g. `openssl rand -hex 32`).
-7. Run `npm test`, then `npm run deploy`. Copy the HTTPS Worker URL into docs/config.js (no trailing slash). Commit and push that change.
-8. Visit https://kirkjl.github.io/flowers/ on Hannah's phone. Verify email delivery, sign-in, sign-out, locked slots, and upload after 23 December. Test unauthorised access and confirm the bucket has no public URL. Print gift-card.png or qr-code.png only after the Pages URL works.
-
-## Design and limitations
-- Email codes expire in 10 minutes, five attempts per code, one send per two minutes. Sessions expire after 30 days; browser localStorage holds an opaque bearer token because cross-site cookies are unreliable. The GitHub Pages origin is shared by other KirkJL repositories: scripts on that same origin could access localStorage. Keep all sites on that origin trusted; for strong isolation use a dedicated custom domain for this project and update ORIGIN and the QR. The owner can access R2 directly. No admin UI exists.
-- One object per slot, replacing a photo overwrites it. Browser re-encodes photos to JPEG (up to 2400px), removing metadata in ordinary uploads. Server checks size, type and JPEG markers, not full decoding. HEIC support depends on browser; use JPEG if needed. Archive contains processed photos, not originals. Notes are stored with photos. The collage is a PNG. Back up the archive periodically.
-- No paid subscription is required for the QR itself. Cloudflare and Resend account quotas/terms apply. Live deployment and delivery must be verified by the owner; this source package has not been deployed.
-- If an email changes or a device is lost, change HANNAH_EMAIL and revoke all sessions and codes using `npx wrangler d1 execute flowers-auth --remote --command="DELETE FROM sessions; DELETE FROM otp;"`.
+Photos are stored as D1 BLOBs, max 1,000,000 bytes each, one per slot. Browser re-encodes JPEG up to 2400px and reduces quality to fit. HEIC depends on browser support. Server validates JPEG markers, not full decoding. Notes, collage, archive and unlock dates retained. No automatic deletion. Keep hosting active through at least 23 February 2028. Owner retains infrastructure access. Browser bearer tokens in localStorage share the kirkjl.github.io origin with other repositories; keep those sites trusted or use a separate domain for isolation. Live Cloudflare and Resend integration must be tested; no live deployment performed here. QR is permanent as long as the URL remains hosted.
