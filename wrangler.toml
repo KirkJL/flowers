@@ -1,10 +1,12 @@
 name = "flowers-api"
 main = "index.js"
 compatibility_date = "2026-12-01"
+
 [vars]
 ORIGIN = "https://kirkjl.github.io"
 FROM_EMAIL = "Flowers <flowers@YOUR-VERIFIED-DOMAIN>"
+
 [[d1_databases]]
 binding = "DB"
 database_name = "flowers-auth"
-database_id = "REPLACE_DATABASE_ID"
+database_id = "e607b4a6-f91d-48e5-afaf-55e415fbd2be"
