@@ -1,0 +1,13 @@
+name = "flowers-api"
+main = "index.js"
+compatibility_date = "2026-12-01"
+[vars]
+ORIGIN = "https://kirkjl.github.io"
+FROM_EMAIL = "Flowers <flowers@YOUR-VERIFIED-DOMAIN>"
+[[r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "hannah-flowers-private"
+[[d1_databases]]
+binding = "DB"
+database_name = "flowers-auth"
+database_id = "REPLACE_DATABASE_ID"

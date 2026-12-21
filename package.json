@@ -1,0 +1,1 @@
+{"name":"flowers-api","private":true,"type":"module","scripts":{"deploy":"wrangler deploy","test":"node --test"},"dependencies":{"fflate":"^0.8.2"},"devDependencies":{"wrangler":"^4.0.0"}}
