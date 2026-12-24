@@ -1,1 +1,48 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Flowers for Happy Head • Hannah</title><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script></head><body><main><header><span class="ornament">🌻</span><p class="eyebrow">FOR HANNAH</p><h1>Flowers for Happy Head</h1><p>Twelve months of flowers, just for you.</p></header><section id="gate"><h2>Hello, Happy Head!</h2><p>A little something to look forward to every month. Merry Christmas, happy head 🌚.</p><button id="login">Open my flower journal</button></section><section id="journal" hidden><div class="toolbar"><span id="progress"></span><button id="logout">Sign out</button></div><div id="garden" aria-hidden="true"></div><div id="cards"></div><button id="collage">Save printable collage</button> <button id="download">Download photographs</button></section><p id="status" role="status"></p><footer>Made with love, for you.</footer></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Flowers for Happy Head • Hannah</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="album">
+    <header class="cover">
+      <div class="pressed-flower" aria-hidden="true">
+        <span class="stem"></span><span class="leaf leaf-left"></span><span class="leaf leaf-right"></span>
+        <span class="flower-head"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span>
+      </div>
+      <div class="dedication">
+        <p class="eyebrow">Hannah · December 2026 – November 2027</p>
+        <h1>Flowers for<br>Happy Head</h1>
+        <p class="message">A year's worth of flowers, just because.</p>
+        <p class="signature">Love you x</p>
+      </div>
+    </header>
+    <section id="gate" aria-labelledby="welcome">
+      <h2 id="welcome">Your flower album</h2>
+      <p>One photo of each bunch. Something to look back on.</p>
+      <button id="login" type="button">Open album</button>
+      <p class="small">Sign in with a code sent to your email.</p>
+    </section>
+    <section id="journal" hidden aria-label="Flower album">
+      <div class="toolbar">
+        <div><h2>Our little collection</h2><span id="progress"></span></div>
+        <button id="logout" class="text-button" type="button">Sign out</button>
+      </div>
+      <div id="garden" aria-hidden="true"></div>
+      <div id="cards"></div>
+      <div class="exports">
+        <button id="collage" type="button">Save printable collage</button>
+        <button id="download" class="secondary" type="button">Download photographs</button>
+      </div>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+    <footer>For Happy Head, always.</footer>
+  </main>
+</body>
+</html>

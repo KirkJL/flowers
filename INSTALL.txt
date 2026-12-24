@@ -1,0 +1,14 @@
+FLOWERS FOR HAPPY HEAD — scrapbook frontend
+
+1. Extract the ZIP and upload index.html, style.css, app.js and the entire fonts/ folder to the root of KirkJL/flowers, replacing the three existing frontend files.
+2. Do not replace config.js, index.js, index.test.js, wrangler.toml, schema.sql or package.json. The current Worker API URL stays in config.js.
+3. Commit changes to main and allow GitHub Pages to publish. If GitHub is connected to Workers Builds it may redeploy the existing unchanged Worker. Verify dashboard variables still exist; no settings changes are required.
+4. Refresh https://kirkjl.github.io/flowers/ on mobile and desktop. Check sign-in, December upload, note, replacement, reload, exports, and January's lock. The next bouquet opens 14 January 2027. The same QR works.
+5. Do not upload INSTALL.txt or the separately supplied offline preview if you do not want them public.
+
+Files and changes:
+index.html lines 1–48: album cover, login presentation, and album structure.
+style.css lines 1–end: scrapbook styles, responsive layout, fonts, illustration.
+app.js lines 5–9: presentation (garden dots, photo placeholder, button, collage palette). All existing requests, session handling, upload and unlock decisions retained.
+fonts/: locally hosted Caveat and Lora; accompanying OFL licenses included.
+No backend or deployment configuration is included.
